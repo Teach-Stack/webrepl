@@ -17,6 +17,8 @@ export interface REPL {
   code: Directory
   created: string
   updated: string
+  // id of the multiplayer session this copy was joined from
+  joined?: string
 }
 
 export class REPLCollection extends Collection<REPL> {

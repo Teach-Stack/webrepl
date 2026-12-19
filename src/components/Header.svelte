@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { editor } from '#lib/state/index.ts'
+  import { editor, session } from '#lib/state/index.ts'
   import { page } from '$app/state'
 
   import Switcher from './header/Switcher.svelte'
@@ -19,7 +19,10 @@
     {#if !editor.readOnly}
       <div class="seperator">/</div>
       <Name />
-      <Switcher />
+      <!-- a live session is tied to one REPL -->
+      {#if !session.role}
+        <Switcher />
+      {/if}
     {:else if sharedName}
       <div class="seperator">/</div>
       <span>

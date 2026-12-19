@@ -15,6 +15,7 @@
     "deploy": "bun run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "lint": "oxlint",
+    "test": "node --test src/",
     "fmt": "oxfmt"
   },
   "dependencies": {
@@ -31,7 +32,11 @@
     "fflate": "^0.8.3",
     "mime": "^4.1.0",
     "nanoid": "^6.0.2",
-    "svelte-codemirror-editor": "^2.1.0"
+    "peerjs": "^1.5.5",
+    "svelte-codemirror-editor": "^2.1.0",
+    "y-codemirror.next": "^0.3.6",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33"
   },
   "devDependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.0",

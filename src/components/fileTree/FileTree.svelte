@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { editor, repls } from '#lib/state/index.ts'
+  import { editor, repls, session } from '#lib/state/index.ts'
 
   import type { Directory } from '#lib/db.ts'
 
@@ -79,6 +79,16 @@
             <FileIcon />
           {/if}
           {key}
+          {#each session.participants.filter((p) => !p.self && p.file === [...parent, key].join('/')) as p (p.id)}
+            <span
+              class="tag"
+              style:--tag-color={p.color}
+              title="{p.name} is editing this file"
+              aria-label="{p.name} is editing this file"
+            >
+              {p.name[0]?.toUpperCase()}
+            </span>
+          {/each}
         </span>
       {:else}
         <span class="item folder">
@@ -218,6 +228,11 @@
         background-color: transparent;
       }
     }
+  }
+
+  /* presence markers sit at the right edge of the row */
+  .tag:first-of-type {
+    margin-inline-start: auto;
   }
 
   .folder {

@@ -4,7 +4,10 @@
   import { css } from '@codemirror/lang-css'
   import { html } from '@codemirror/lang-html'
 
-  import { editor, repls, preview } from '#lib/state/index.ts'
+  import { yCollab, yUndoManagerKeymap } from 'y-codemirror.next'
+
+  import { editor, repls, preview, session } from '#lib/state/index.ts'
+  import { files } from '#lib/collab/doc.ts'
 
   import FileTree from './fileTree/FileTree.svelte'
 
@@ -18,6 +21,18 @@
         }
       }
     }
+  })
+
+  // in a live session the editor is bound to the shared text instead of the stored value
+  const sharedText = $derived(
+    session.doc && files(session.doc).get(editor.currentFilePath.join('/'))
+  )
+  const collab = $derived(
+    sharedText && session.awareness ? [yCollab(sharedText, session.awareness)] : undefined
+  )
+
+  $effect(() => {
+    session.awareness?.setLocalStateField('file', editor.currentFilePath.join('/'))
   })
 
   const language = $derived(() => {
@@ -37,23 +52,44 @@
 
 <div class="editor">
   <FileTree />
-  <CodeMirror
-    bind:value={editor.value}
-    onready={(view) => (editor.view = view)}
-    onchange={(val) => {
-      repls.updateFileInCurrentRepl(editor.currentFilePath!, val)
-      preview.refresh()
-    }}
-    readonly={editor.readOnly}
-    lang={language()}
-    class="code"
-    styles={{
-      '&': {
-        height: '100%',
-        fontSize: '18px',
-      },
-    }}
-  />
+  {#if sharedText && collab}
+    {#key sharedText}
+      <!-- history is off because undo must only undo your own edits -->
+      <CodeMirror
+        value={sharedText.toString()}
+        extensions={collab}
+        keybindings={yUndoManagerKeymap}
+        history={false}
+        onready={(view) => (editor.view = view)}
+        lang={language()}
+        class="code"
+        styles={{
+          '&': {
+            height: '100%',
+            fontSize: '18px',
+          },
+        }}
+      />
+    {/key}
+  {:else}
+    <CodeMirror
+      bind:value={editor.value}
+      onready={(view) => (editor.view = view)}
+      onchange={(val) => {
+        repls.updateFileInCurrentRepl(editor.currentFilePath!, val)
+        preview.refresh()
+      }}
+      readonly={editor.readOnly}
+      lang={language()}
+      class="code"
+      styles={{
+        '&': {
+          height: '100%',
+          fontSize: '18px',
+        },
+      }}
+    />
+  {/if}
 </div>
 
 <style>

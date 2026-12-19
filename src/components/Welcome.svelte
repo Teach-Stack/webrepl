@@ -4,7 +4,9 @@
   $effect(() => {
     if (typeof window !== 'undefined' && dialog !== undefined) {
       const dismissed = JSON.parse(localStorage.getItem('welcomeDismissed') ?? 'false')
-      if (!dismissed) {
+      // someone arriving by invite link gets the join dialog; the welcome waits for a later visit
+      const invited = new URLSearchParams(location.search).has('join')
+      if (!dismissed && !invited) {
         dialog.showModal()
       }
     }
@@ -27,7 +29,8 @@
         <li>Write and execute HTML/CSS/JS code instantly</li>
         <li>Multiple REPL sessions with persistent storage</li>
         <li>Share code snippets via URL</li>
-        <li><strong>No server, no login</strong> - Your code stays on your device</li>
+        <li>Collaborate with others in real-time using peer-to-peer technology</li>
+        <li><strong>No login, no tracking</strong> - share your code as you see fit</li>
       </ul>
     </div>
 
