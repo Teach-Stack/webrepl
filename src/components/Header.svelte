@@ -4,6 +4,7 @@
 
   import Switcher from './header/Switcher.svelte'
   import Name from './header/Name.svelte'
+  import ThemeToggle from './header/ThemeToggle.svelte'
 
   import GithubLogo from '~icons/ph/github-logo-bold'
 
@@ -30,15 +31,18 @@
       </span>
     {/if}
   </div>
-  <a
-    href="https://github.com/justinforlenza/webrepl"
-    target="_blank"
-    aria-label="view source code"
-    title="View Source Code"
-    class="btn"
-  >
-    <GithubLogo />
-  </a>
+  <div class="flex">
+    <ThemeToggle />
+    <a
+      href="https://github.com/justinforlenza/webrepl"
+      target="_blank"
+      aria-label="view source code"
+      title="View Source Code"
+      class="btn"
+    >
+      <GithubLogo />
+    </a>
+  </div>
 </header>
 
 <style>
@@ -57,8 +61,12 @@
       min-width: 0;
     }
 
+    > div:last-child {
+      gap: var(--pad-s);
+    }
+
     /* library sets svg max-width: 100%, so a squeezed button would shrink its icon */
-    > div:first-child > :global(button),
+    > div > :global(button),
     .btn {
       flex-shrink: 0;
       padding-inline: var(--pad-s);
