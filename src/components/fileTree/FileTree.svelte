@@ -6,15 +6,15 @@
   import AddFileDialog from './AddFileDialog.svelte'
   import AddFolderDialog from './AddFolderDialog.svelte'
 
-  import FileIcon from '~icons/ph/file'
-  import FileHtml from '~icons/ph/file-html'
-  import FileCss from '~icons/ph/file-css'
-  import FileJs from '~icons/ph/file-js'
-  import FileImage from '~icons/ph/file-image'
-  import FilePlus from '~icons/ph/file-plus'
-  import FolderIcon from '~icons/ph/folder'
-  import FolderOpen from '~icons/ph/folder-open'
-  import FolderPlus from '~icons/ph/folder-plus'
+  import FileIcon from '~icons/ph/file-bold'
+  import FileHtml from '~icons/ph/file-html-bold'
+  import FileCss from '~icons/ph/file-css-bold'
+  import FileJs from '~icons/ph/file-js-bold'
+  import FileImage from '~icons/ph/file-image-bold'
+  import FilePlus from '~icons/ph/file-plus-bold'
+  import FolderIcon from '~icons/ph/folder-bold'
+  import FolderOpen from '~icons/ph/folder-open-bold'
+  import FolderPlus from '~icons/ph/folder-plus-bold'
 
   const root = $derived(repls.getCurrentRepl()?.code)
 
@@ -84,7 +84,8 @@
           {#each session.participants.filter((p) => !p.self && p.file === [...parent, key].join('/')) as p (p.id)}
             <span
               class="tag"
-              style:--tag-color={p.color}
+              style:--tag-fill="color-mix(in oklch, {p.color} 25%, white)"
+              style:--tag-accent={p.color}
               title="{p.name} is editing this file"
               aria-label="{p.name} is editing this file"
             >
@@ -157,27 +158,31 @@
 
 <style>
   .files {
-    background-color: white;
+    background-color: var(--surface);
     border-radius: var(--br-m);
-    border: 1px solid var(--slate-3);
+    border: var(--border-3);
     overflow: clip;
   }
 
   .files-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     padding: var(--pad-s) var(--pad-l);
-    border-bottom: var(--border-1);
-    border-color: var(--slate-6);
-    background-color: var(--slate-0);
-    color: var(--slate-9);
+    border-bottom: var(--border-3);
+    background-color: var(--surface-2);
+    font-family: var(--font-heading);
     font-size: 1.25rem;
-    font-weight: 500;
+    font-weight: 700;
 
     .buttons {
       display: flex;
       gap: var(--pad-xs);
+
+      button {
+        flex-shrink: 0;
+      }
     }
   }
 
@@ -197,12 +202,12 @@
   }
 
   li {
-    --fl: 1;
     user-select: none;
 
     &[aria-selected='true'] > .item {
-      background-color: var(--slate-1);
-      font-weight: 500;
+      background-color: var(--mint);
+      color: var(--on-fill);
+      font-weight: 700;
     }
   }
 
@@ -211,13 +216,13 @@
     align-items: center;
     gap: var(--pad-xs);
     width: 100%;
-    padding-inline: var(--pad-xs);
-    border-radius: var(--br-s);
+    padding: var(--pad-xs) var(--pad-s);
+    border-radius: var(--br-m);
     cursor: pointer;
     transition: background-color 0.2s var(--ease-smooth);
 
     &:hover {
-      background-color: var(--slate-1);
+      background-color: var(--surface-2);
     }
 
     :global(svg) {
@@ -256,13 +261,13 @@
       background: none;
       border: 0;
       border-radius: var(--br-s);
-      color: var(--slate-9);
+      color: inherit;
       cursor: pointer;
       opacity: 0;
       transition: all 0.2s var(--ease-smooth);
 
       &:hover {
-        background-color: var(--slate-2);
+        background-color: var(--surface);
       }
 
       &:focus-visible {

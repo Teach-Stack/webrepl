@@ -6,10 +6,10 @@
 
   import Collaborate from './Collaborate.svelte'
 
-  import RightOutline from '~icons/teenyicons/right-outline'
-  import LeftOutline from '~icons/teenyicons/left-outline'
-  import MinimiseOutline from '~icons/teenyicons/minimise-outline'
-  import ExpandOutline from '~icons/teenyicons/expand-outline'
+  import RightOutline from '~icons/ph/caret-right-bold'
+  import LeftOutline from '~icons/ph/caret-left-bold'
+  import MinimiseOutline from '~icons/ph/arrows-in-simple-bold'
+  import ExpandOutline from '~icons/ph/arrows-out-simple-bold'
 
   function shareRepl() {
     const currentRepl = repls.getCurrentRepl()
@@ -82,17 +82,22 @@
     grid-area: actions;
     display: flex;
     justify-content: space-between;
+    align-items: center;
 
     div {
       display: flex;
       align-items: center;
     }
 
-    :first-child {
+    > div:first-child {
       gap: var(--pad-m);
+
+      button {
+        padding-inline: var(--pad-s);
+      }
     }
 
-    :last-child {
+    > div:last-child {
       gap: var(--pad-l);
     }
   }

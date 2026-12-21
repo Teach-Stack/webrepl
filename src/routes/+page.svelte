@@ -95,7 +95,7 @@
     height: 100vh;
     gap: var(--pad-s);
     padding: var(--pad-s);
-    background-color: var(--slate-1);
+    background-color: var(--bg);
     overflow: hidden;
     display: grid;
     grid-template-rows: repeat(2, 48px 1fr);

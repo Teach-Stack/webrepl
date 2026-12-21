@@ -42,8 +42,6 @@
 
 <style>
   dialog {
-    color: var(--slate-9);
-
     h5 {
       text-align: center;
     }

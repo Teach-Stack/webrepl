@@ -114,22 +114,17 @@
 </dialog>
 
 <style>
-  dialog {
-    color: var(--slate-9);
-  }
-
   h5 {
     margin-bottom: var(--vs-s);
   }
 
   input {
-    font-family: monospace;
+    font-family: var(--font-mono);
   }
 
   .hint {
     --fl: -1;
     display: block;
-    color: var(--slate-9);
   }
 
   .flex {

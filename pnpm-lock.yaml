@@ -181,6 +181,9 @@ importers:
       '@codemirror/view':
         specifier: ^6.44.3
         version: 6.44.3
+      '@lezer/highlight':
+        specifier: ^1.2.5
+        version: 1.2.5
       '@signaldb/core':
         specifier: ^2.1.1
         version: 2.1.1
@@ -194,8 +197,8 @@ importers:
         specifier: 10.0.1
         version: 10.0.1(@sveltejs/kit@3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.62.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.62.0)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261216.1)
       '@teach-stack/css':
-        specifier: ^0.1.6
-        version: 0.1.6(@fontsource-variable/space-grotesk@5.3.1)
+        specifier: ^0.2.1
+        version: 0.2.1(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/roboto-slab@5.3.1)(@fontsource-variable/space-grotesk@5.3.1)
       fflate:
         specifier: ^0.8.4
         version: 0.8.4
@@ -221,6 +224,12 @@ importers:
         specifier: ^13.6.33
         version: 13.6.33
     devDependencies:
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/roboto-slab':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/space-grotesk':
         specifier: ^5.3.1
         version: 5.3.1
@@ -230,9 +239,6 @@ importers:
       '@iconify-json/svg-spinners':
         specifier: ^1.2.4
         version: 1.2.4
-      '@iconify-json/teenyicons':
-        specifier: ^1.2.2
-        version: 1.2.2
       '@sveltejs/kit':
         specifier: ^3.5.3
         version: 3.5.3(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.62.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.62.0)(typescript@7.1.2)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
@@ -551,6 +557,12 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
+
+  '@fontsource-variable/roboto-slab@5.3.1':
+    resolution: {integrity: sha512-W9QZZGzQsa+mcyrW46G3E40JefYtyqxIkIFnLO5NZknFKK4W6XrBCWaH4r8vADf0rNPhRXyy4zzZJulD+FVArw==}
+
   '@fontsource-variable/space-grotesk@5.3.1':
     resolution: {integrity: sha512-GhwnT6YFaclGwj/9pICM7l1TIXxlV1SH4m2hc0dFkkrmonervA/Hl88sMblYVYMFxfDVLaUQ7Hr4xw8lqM4+Dg==}
 
@@ -559,9 +571,6 @@ packages:
 
   '@iconify-json/svg-spinners@1.2.4':
     resolution: {integrity: sha512-ayn0pogFPwJA1WFZpDnoq9/hjDxN+keeCMyThaX4d3gSJ3y0mdKUxIA/b1YXWGtY9wVtZmxwcvOIeEieG4+JNg==}
-
-  '@iconify-json/teenyicons@1.2.2':
-    resolution: {integrity: sha512-Do08DrvNpT+pKVeyFqn7nZiIviAAY8KbduSfpNKzE1bgVekAIJ/AAJtOBSUFpV4vTk+hXw195+jmCv8/0cJSKA==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -1202,9 +1211,11 @@ packages:
       svelte: ^5.46.4
       vite: ^8.0.0-beta.7 || ^8.0.0
 
-  '@teach-stack/css@0.1.6':
-    resolution: {integrity: sha512-xL/v6RG1CVUH/x9Io+0Sds14zGuvuwInHgw9pXetfEAnTkbzm2oyp0A7fCWxbFsf3NGUbTlC7gXEqx38mgdrhw==}
+  '@teach-stack/css@0.2.1':
+    resolution: {integrity: sha512-64ybw5itVnoJ9k0XOj/nR+im5c//EWI0qUuLhEY7TmCeEihhpVh9iSJXjJ62BXAc7wi7Uq7jXOd9U/IRPKxUSA==}
     peerDependencies:
+      '@fontsource-variable/jetbrains-mono': ^5.3.1
+      '@fontsource-variable/roboto-slab': ^5.3.1
       '@fontsource-variable/space-grotesk': ^5.3.0
 
   '@types/estree@1.0.9':
@@ -2403,6 +2414,10 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
+
+  '@fontsource-variable/roboto-slab@5.3.1': {}
+
   '@fontsource-variable/space-grotesk@5.3.1': {}
 
   '@iconify-json/ph@1.2.2':
@@ -2410,10 +2425,6 @@ snapshots:
       '@iconify/types': 2.0.0
 
   '@iconify-json/svg-spinners@1.2.4':
-    dependencies:
-      '@iconify/types': 2.0.0
-
-  '@iconify-json/teenyicons@1.2.2':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -2847,8 +2858,10 @@ snapshots:
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)
       vitefu: 1.1.3(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
 
-  '@teach-stack/css@0.1.6(@fontsource-variable/space-grotesk@5.3.1)':
+  '@teach-stack/css@0.2.1(@fontsource-variable/jetbrains-mono@5.3.1)(@fontsource-variable/roboto-slab@5.3.1)(@fontsource-variable/space-grotesk@5.3.1)':
     dependencies:
+      '@fontsource-variable/jetbrains-mono': 5.3.1
+      '@fontsource-variable/roboto-slab': 5.3.1
       '@fontsource-variable/space-grotesk': 5.3.1
 
   '@types/estree@1.0.9': {}

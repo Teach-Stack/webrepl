@@ -5,6 +5,8 @@
   import { repls, editor } from '#lib/state/index.ts'
   import { atou } from '#lib/encoding.ts'
 
+  import InfoIcon from '~icons/ph/info-bold'
+
   let sharedName = $derived(page.url.searchParams.get('name'))
 
   let sharedRepl = $derived(page.url.searchParams.get('code'))
@@ -27,8 +29,9 @@
 
 {#if editor.readOnly}
   <div class="primary alert split">
+    <InfoIcon />
     <div>
-      <h5>Read Only Mode</h5>
+      <p><strong>Read Only Mode</strong></p>
       <p class="fs-xs">You are viewing a shared REPL, save a copy to make changes</p>
     </div>
     <button onclick={saveAsNew}> Save </button>
@@ -38,5 +41,14 @@
 <style>
   .alert {
     grid-area: banner;
+
+    > :global(svg) {
+      flex-shrink: 0;
+      color: light-dark(var(--ink), var(--alert-accent));
+    }
+
+    > div {
+      flex: 1;
+    }
   }
 </style>
