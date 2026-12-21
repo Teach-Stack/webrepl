@@ -117,6 +117,23 @@
       'output';
   }
 
+  main.fullWidthTerminal {
+    grid-template-rows: 48px 48px 1fr;
+    grid-template-areas:
+      'header'
+      'actions'
+      'output';
+  }
+
+  main.fullWidthTerminal.readOnly {
+    grid-template-rows: 48px auto 48px 1fr;
+    grid-template-areas:
+      'header'
+      'banner'
+      'actions'
+      'output';
+  }
+
   @media (width >= 1280px) {
     main {
       grid-template-columns: 1.2fr minmax(384px, 0.8fr);
@@ -139,12 +156,14 @@
     }
 
     main.fullWidthTerminal {
+      grid-template-rows: 48px 1fr;
       grid-template-areas:
         'header actions'
         'output output';
     }
 
     main.fullWidthTerminal.readOnly {
+      grid-template-rows: 48px auto 1fr;
       grid-template-areas:
         'header actions'
         'banner banner'
