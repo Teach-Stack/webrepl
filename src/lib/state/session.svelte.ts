@@ -5,10 +5,11 @@ import {
   encodeAwarenessUpdate,
   removeAwarenessStates,
 } from 'y-protocols/awareness'
-import { Peer, type DataConnection } from 'peerjs'
+import { Peer, type DataConnection, type PeerOptions } from 'peerjs'
 import { nanoid } from 'nanoid'
 
 import { docToTree, files, meta, treeToDoc } from '#lib/collab/doc.ts'
+import { peerOptions } from '#lib/collab/ice.ts'
 
 import { repls } from './repls.svelte.ts'
 import { preview } from './preview.svelte.ts'
@@ -54,9 +55,12 @@ class SessionState {
     return `${location.origin}${location.pathname}?join=${this.hostId}&token=${this.token}`
   }
 
-  host(name: string) {
+  async host(name: string) {
+    if (this.role || !repls.getCurrentRepl()) return
+    const options = await this.claim('host')
+    // read the REPL only now, so edits made while waiting are part of the session
     const repl = repls.getCurrentRepl()
-    if (this.role || !repl) return
+    if (!options || !repl) return this.leave()
 
     const doc = new Y.Doc()
     treeToDoc(repl.code, doc)
@@ -64,7 +68,7 @@ class SessionState {
     this.replId = repl.id
     this.token = nanoid()
 
-    const peer = this.begin('host', doc, name)
+    const peer = this.begin(doc, name, options)
     this.expose()
     peer.on('open', (id) => {
       this.hostId = id
@@ -84,11 +88,13 @@ class SessionState {
     })
   }
 
-  join(hostId: string, token: string, name: string) {
+  async join(hostId: string, token: string, name: string) {
     if (this.role) return
+    const options = await this.claim('guest')
+    if (!options) return
 
     const doc = new Y.Doc()
-    const peer = this.begin('guest', doc, name)
+    const peer = this.begin(doc, name, options)
     this.hostId = hostId
     peer.on('open', () => {
       const conn = peer.connect(hostId, { metadata: { token }, reliable: true })
@@ -131,7 +137,18 @@ class SessionState {
     this.notice = notice
   }
 
-  private begin(role: 'host' | 'guest', doc: Y.Doc, name: string) {
+  // take the role first so the UI shows progress while the TURN credentials are fetched;
+  // resolves to nothing if the session was left, or started again, in the meantime
+  private async claim(role: 'host' | 'guest') {
+    this.role = role
+    this.connecting = true
+    this.notice = ''
+    const options = await peerOptions()
+    return this.role === role && !this.peer ? options : undefined
+  }
+
+  private begin(doc: Y.Doc, name: string, options: PeerOptions) {
+    const role = this.role
     const awareness = new Awareness(doc)
     const color = COLORS[doc.clientID % COLORS.length]
 
@@ -170,7 +187,7 @@ class SessionState {
     awareness.setLocalStateField('user', { name, color, colorLight: `${color}33` })
     awareness.setLocalStateField('file', editor.currentFilePath.join('/'))
 
-    const peer = new Peer()
+    const peer = new Peer(options)
     peer.on('error', (error) => {
       if (this.peer !== peer) return
       console.error('[webrepl:session] peer error', error)
@@ -187,9 +204,6 @@ class SessionState {
       if (this.peer === peer && !peer.destroyed) peer.reconnect()
     })
 
-    this.role = role
-    this.connecting = true
-    this.notice = ''
     this.peer = peer
     this.ydoc = doc
     this.presence = awareness

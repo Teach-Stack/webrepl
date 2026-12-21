@@ -14,6 +14,8 @@ To share, the REPL is compressed utilizing [fflate](https://github.com/101arrowz
 
 "Collaborate" starts a live session on the current REPL and gives you an invite link. Everyone with the link edits the same files at once, sees who is in which file, and gets their own local copy.
 
+Connections are peer to peer. On networks that block them, traffic is relayed through Cloudflare's TURN service, which needs the `TURN_KEY_ID` and `TURN_KEY_API_TOKEN` secrets set on the worker (or in `.env` for development). Without them, PeerJS's default relay is used.
+
 ## Why
 
 I primarily developed this for my own classroom when I teach a small HTML & CSS foundations unit, it allows me to introduce students to the HTML & CSS web development without needing to setup and entire development environment.
