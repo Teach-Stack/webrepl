@@ -16,7 +16,7 @@
   import FolderOpen from '~icons/ph/folder-open-bold'
   import FolderPlus from '~icons/ph/folder-plus-bold'
 
-  const root = $derived(repls.getCurrentRepl()?.code)
+  const root = $derived((repls.readOnlyRepl ?? repls.getCurrentRepl())?.code)
 
   let showAddFileDialog = $state(false)
   let showAddFolderDialog = $state(false)
@@ -103,28 +103,30 @@
             {/if}
             {key}
           </span>
-          <span class="folder-actions">
-            <button
-              class="unstyled"
-              onclick={(e) => {
-                e.stopPropagation()
-                openAddFileDialog([...parent, child.name])
-              }}
-              title="Add file in this folder"
-            >
-              <FilePlus />
-            </button>
-            <button
-              class="unstyled"
-              onclick={(e) => {
-                e.stopPropagation()
-                openAddFolderDialog([...parent, child.name])
-              }}
-              title="Add folder in this folder"
-            >
-              <FolderPlus />
-            </button>
-          </span>
+          {#if !editor.readOnly}
+            <span class="folder-actions">
+              <button
+                class="unstyled"
+                onclick={(e) => {
+                  e.stopPropagation()
+                  openAddFileDialog([...parent, child.name])
+                }}
+                title="Add file in this folder"
+              >
+                <FilePlus />
+              </button>
+              <button
+                class="unstyled"
+                onclick={(e) => {
+                  e.stopPropagation()
+                  openAddFolderDialog([...parent, child.name])
+                }}
+                title="Add folder in this folder"
+              >
+                <FolderPlus />
+              </button>
+            </span>
+          {/if}
         </span>
         <ul role="group">
           {@render directory(child, [...parent, child.name])}
@@ -137,14 +139,16 @@
 <div class="files">
   <div class="files-header">
     <span>Files</span>
-    <div class="buttons">
-      <button onclick={() => openAddFileDialog()} title="Add new file" class="sm">
-        <FilePlus />
-      </button>
-      <button onclick={() => openAddFolderDialog()} title="Create new folder" class="sm">
-        <FolderPlus />
-      </button>
-    </div>
+    {#if !editor.readOnly}
+      <div class="buttons">
+        <button onclick={() => openAddFileDialog()} title="Add new file" class="sm">
+          <FilePlus />
+        </button>
+        <button onclick={() => openAddFolderDialog()} title="Create new folder" class="sm">
+          <FolderPlus />
+        </button>
+      </div>
+    {/if}
   </div>
   {#if root}
     <ul role="tree">
