@@ -342,10 +342,7 @@ class REPLState {
     }
 
     // the service worker reads repls from IndexedDB, so wait for the write to land
-    const saved = new Promise<void>((resolve) =>
-      this.store.once('persistence.transmitted', resolve)
-    )
-    const id = this.store.insert({
+    return this.store.insert({
       id: nanoid(),
       name: finalName,
       code: value.code ?? {
@@ -365,8 +362,6 @@ class REPLState {
       updated: new Date().toISOString(),
       ...(value.joined && { joined: value.joined }),
     })
-    await saved
-    return id
   }
 
   findId(): string | undefined {
@@ -380,7 +375,7 @@ class REPLState {
   async delete(id: string) {
     if (!this.ready) throw new Error('Database not ready')
 
-    this.store.removeOne({ id: { $eq: id } })
+    await this.store.removeOne({ id: { $eq: id } })
 
     if (this.currentReplId === id) {
       const nextId = this.findId()
@@ -396,7 +391,7 @@ class REPLState {
   }
 
   constructor() {
-    this.store.isReady().then(async () => {
+    this.store.ready().then(async () => {
       const currentReplId = (await cookieStore.get('currentRepl'))?.value ?? null
       if (currentReplId !== null) {
         this.currentReplId = currentReplId

@@ -72,7 +72,7 @@ export async function respondWithREPLFiles(event: FetchEvent) {
     const replCollection = new REPLCollection()
 
     console.debug('[webrepl:sw] Waiting for REPL collection to be ready')
-    await replCollection.isReady()
+    await replCollection.ready()
 
     console.debug('[webrepl:sw] REPL collection is ready, searching for repl')
     repl = replCollection.findOne({ id: { $eq: currentReplId } })
