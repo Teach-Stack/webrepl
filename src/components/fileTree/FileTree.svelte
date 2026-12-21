@@ -34,20 +34,22 @@
 </script>
 
 {#snippet directory(dir: Directory, parent: string[] = [])}
-  {@const sortedChildren = dir.children.toSorted((a, b) => {
-    // Directories first, then files
-    const aIsDir = 'children' in a
-    const bIsDir = 'children' in b
+  {const sortedChildren = $derived(
+    dir.children.toSorted((a, b) => {
+      // Directories first, then files
+      const aIsDir = 'children' in a
+      const bIsDir = 'children' in b
 
-    if (aIsDir && !bIsDir) return -1
-    if (!aIsDir && bIsDir) return 1
+      if (aIsDir && !bIsDir) return -1
+      if (!aIsDir && bIsDir) return 1
 
-    // Within same type, sort alphabetically by name
-    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
-  })}
+      // Within same type, sort alphabetically by name
+      return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+    })
+  )}
   {#each sortedChildren as child}
-    {@const key = child.name}
-    {@const state = { expanded: true }}
+    {const key = $derived(child.name)}
+    {const state = { expanded: true }}
     <li
       role="treeitem"
       aria-selected={editor.currentFilePath.join('/') === [...parent, key].join('/')}
