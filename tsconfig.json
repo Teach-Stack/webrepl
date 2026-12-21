@@ -11,6 +11,7 @@
     "strict": true,
     "moduleResolution": "bundler"
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "include": ["src", "test", "*"],
   "exclude": ["src/service-worker"]
 }

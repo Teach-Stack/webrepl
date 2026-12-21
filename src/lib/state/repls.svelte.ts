@@ -2,6 +2,9 @@ import type { Directory, REPL } from '#lib/db.ts'
 import { REPLCollection } from '#lib/db.svelte.ts'
 
 import { nanoid } from 'nanoid'
+import type { Doc } from 'yjs'
+
+import * as shared from '#lib/collab/doc.ts'
 
 const BASE_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -30,6 +33,9 @@ class REPLState {
   currentReplId: string | null = $state(null)
 
   readOnlyRepl: ReadOnlyREPL | null = $state(null)
+
+  // set while a multiplayer session is live: edits go to the shared doc, which writes back here
+  sharedDoc: Doc | null = null
 
   async setCurrentId(id: string) {
     // the service worker reads this cookie, so set it before the preview can react
@@ -76,6 +82,7 @@ class REPLState {
   }
 
   addFileToCurrentRepl(path: string[], content: string) {
+    if (this.sharedDoc) return shared.addFile(this.sharedDoc, path, content)
     if (this.currentReplId === null || !this.ready) return
 
     if (path.length === 0) return
@@ -135,6 +142,7 @@ class REPLState {
   }
 
   addFolderToCurrentRepl(path: string[]) {
+    if (this.sharedDoc) return shared.addFolder(this.sharedDoc, path)
     if (this.currentReplId === null || !this.ready) return
 
     if (path.length === 0) return
@@ -210,6 +218,7 @@ class REPLState {
   }
 
   deletePathInCurrentRepl(path: string[]) {
+    if (this.sharedDoc) return shared.removePath(this.sharedDoc, path)
     if (this.currentReplId === null || !this.ready) return
 
     if (path.length === 0) return
@@ -254,6 +263,7 @@ class REPLState {
   }
 
   updateFileInCurrentRepl(path: string[], content: string) {
+    if (this.sharedDoc) return
     if (this.currentReplId === null || !this.ready) return
 
     if (path.length === 0) return
@@ -303,6 +313,7 @@ class REPLState {
     if (this.currentReplId === null || !this.ready) return
     const trimmedName = name.trim()
     if (trimmedName === '') return
+    if (this.sharedDoc) return void shared.meta(this.sharedDoc).set('name', trimmedName)
     this.store.updateOne(
       { id: { $eq: this.currentReplId } },
       { $set: { name: trimmedName, updated: new Date().toISOString() } }
@@ -331,10 +342,7 @@ class REPLState {
     }
 
     // the service worker reads repls from IndexedDB, so wait for the write to land
-    const saved = new Promise<void>((resolve) =>
-      this.store.once('persistence.transmitted', resolve)
-    )
-    const id = this.store.insert({
+    return this.store.insert({
       id: nanoid(),
       name: finalName,
       code: value.code ?? {
@@ -352,9 +360,8 @@ class REPLState {
       },
       created: new Date().toISOString(),
       updated: new Date().toISOString(),
+      ...(value.joined && { joined: value.joined }),
     })
-    await saved
-    return id
   }
 
   findId(): string | undefined {
@@ -368,7 +375,7 @@ class REPLState {
   async delete(id: string) {
     if (!this.ready) throw new Error('Database not ready')
 
-    this.store.removeOne({ id: { $eq: id } })
+    await this.store.removeOne({ id: { $eq: id } })
 
     if (this.currentReplId === id) {
       const nextId = this.findId()
@@ -384,7 +391,7 @@ class REPLState {
   }
 
   constructor() {
-    this.store.isReady().then(async () => {
+    this.store.ready().then(async () => {
       const currentReplId = (await cookieStore.get('currentRepl'))?.value ?? null
       if (currentReplId !== null) {
         this.currentReplId = currentReplId

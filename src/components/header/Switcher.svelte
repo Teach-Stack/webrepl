@@ -53,8 +53,8 @@
     <hr />
     <div class="reel">
       {#each sortedRepls as repl (repl.id)}
-        {@const isCurrent = repl.id === repls.currentReplId}
-        <div class:current={isCurrent} class="repl">
+        {const isCurrent = $derived(repl.id === repls.currentReplId)}
+        <div class={['repl', { current: isCurrent }]}>
           <button
             onclick={() => switchToRepl(repl.id)}
             class="unstyled"

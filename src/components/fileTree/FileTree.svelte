@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { editor, repls } from '#lib/state/index.ts'
+  import { editor, repls, session } from '#lib/state/index.ts'
 
   import type { Directory } from '#lib/db.ts'
 
@@ -34,20 +34,22 @@
 </script>
 
 {#snippet directory(dir: Directory, parent: string[] = [])}
-  {@const sortedChildren = dir.children.toSorted((a, b) => {
-    // Directories first, then files
-    const aIsDir = 'children' in a
-    const bIsDir = 'children' in b
+  {const sortedChildren = $derived(
+    dir.children.toSorted((a, b) => {
+      // Directories first, then files
+      const aIsDir = 'children' in a
+      const bIsDir = 'children' in b
 
-    if (aIsDir && !bIsDir) return -1
-    if (!aIsDir && bIsDir) return 1
+      if (aIsDir && !bIsDir) return -1
+      if (!aIsDir && bIsDir) return 1
 
-    // Within same type, sort alphabetically by name
-    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
-  })}
+      // Within same type, sort alphabetically by name
+      return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+    })
+  )}
   {#each sortedChildren as child}
-    {@const key = child.name}
-    {@const state = { expanded: true }}
+    {const key = $derived(child.name)}
+    {const state = { expanded: true }}
     <li
       role="treeitem"
       aria-selected={editor.currentFilePath.join('/') === [...parent, key].join('/')}
@@ -79,6 +81,16 @@
             <FileIcon />
           {/if}
           {key}
+          {#each session.participants.filter((p) => !p.self && p.file === [...parent, key].join('/')) as p (p.id)}
+            <span
+              class="tag"
+              style:--tag-color={p.color}
+              title="{p.name} is editing this file"
+              aria-label="{p.name} is editing this file"
+            >
+              {p.name[0]?.toUpperCase()}
+            </span>
+          {/each}
         </span>
       {:else}
         <span class="item folder">
@@ -218,6 +230,11 @@
         background-color: transparent;
       }
     }
+  }
+
+  /* presence markers sit at the right edge of the row */
+  .tag:first-of-type {
+    margin-inline-start: auto;
   }
 
   .folder {

@@ -2,7 +2,9 @@
 
 <script lang="ts">
   import { utoa } from '#lib/encoding.ts'
-  import { terminal, repls } from '#lib/state/index.ts'
+  import { terminal, repls, editor } from '#lib/state/index.ts'
+
+  import Collaborate from './Collaborate.svelte'
 
   import RightOutline from '~icons/teenyicons/right-outline'
   import LeftOutline from '~icons/teenyicons/left-outline'
@@ -66,6 +68,9 @@
     </button>
   </div>
   <div>
+    {#if !editor.readOnly}
+      <Collaborate />
+    {/if}
     <button class="primary" aria-details="copy share link to code repl" onclick={shareRepl}>
       Share
     </button>

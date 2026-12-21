@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-static'
+import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
 
 import { defineConfig } from 'vite'
@@ -16,9 +16,7 @@ export default defineConfig({
   plugins: [
     Icons({ compiler: 'svelte' }),
     sveltekit({
-      adapter: adapter({
-        fallback: 'index.html',
-      }),
+      adapter: adapter(),
       paths: {
         base: process.argv.includes('dev')
           ? ''

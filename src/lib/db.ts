@@ -1,5 +1,12 @@
-import { Collection, createIndex, type CollectionOptions } from '@signaldb/core'
-import createIndexedDBAdapter from '@signaldb/indexeddb'
+import { Collection, type CollectionOptions } from '@signaldb/core'
+import prepareIndexedDB from '@signaldb/indexeddb'
+
+// same database, store and version that @signaldb/indexeddb v1 created, so saved REPLs carry over
+const storage = prepareIndexedDB({
+  databaseName: 'signaldb-repls',
+  version: 1,
+  schema: { items: [] },
+})
 
 type File = {
   name: string
@@ -17,6 +24,8 @@ export interface REPL {
   code: Directory
   created: string
   updated: string
+  // id of the multiplayer session this copy was joined from
+  joined?: string
 }
 
 export class REPLCollection extends Collection<REPL> {
@@ -24,8 +33,7 @@ export class REPLCollection extends Collection<REPL> {
     super({
       ...opts,
       name: 'repls',
-      persistence: createIndexedDBAdapter('repls'),
-      indices: [createIndex('id'), createIndex('name')],
+      persistence: storage('items'),
       enableDebugMode: true,
     })
   }
