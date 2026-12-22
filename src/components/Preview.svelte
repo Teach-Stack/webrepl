@@ -1,5 +1,5 @@
 <script lang="ts">
-  import RefreshOutline from '~icons/teenyicons/refresh-outline'
+  import RefreshOutline from '~icons/ph/arrow-clockwise-bold'
   import DotsFade from '~icons/svg-spinners/3-dots-fade'
 
   import { preview } from '#lib/state/index.ts'
@@ -64,9 +64,9 @@
     grid-area: output;
     display: flex;
     flex-direction: column;
-    background-color: var(--slate-0);
+    background-color: var(--surface);
     border-radius: var(--br-m);
-    border: 1px solid var(--slate-3);
+    border: var(--border-3);
     overflow: hidden;
   }
 
@@ -76,7 +76,7 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    color: var(--slate-5);
+    color: var(--ink-muted);
 
     :global(svg) {
       font-size: 2.5rem;
@@ -88,12 +88,13 @@
     align-items: center;
     gap: var(--pad-s);
     padding: var(--pad-s);
-    border-bottom: var(--border-1);
-    border-color: var(--slate-6);
+    border-bottom: var(--border-3);
+    background-color: var(--surface-2);
 
     input {
       flex: 1;
       margin: 0;
+      font-family: var(--font-mono);
     }
   }
 

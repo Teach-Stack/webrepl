@@ -2,7 +2,10 @@
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
 
-  import { repls, session } from '#lib/state/index.ts'
+  import { utoa } from '#lib/encoding.ts'
+  import { editor, repls, session } from '#lib/state/index.ts'
+
+  import LinkIcon from '~icons/ph/link-bold'
 
   let joinId = $derived(page.url.searchParams.get('join'))
   let joinToken = $derived(page.url.searchParams.get('token') ?? '')
@@ -11,6 +14,9 @@
   let open = $state(false)
   let dialog: HTMLDialogElement
 
+  // opened from an invite link, before joining
+  let joining = $derived(joinId !== null && !session.role && !editor.readOnly)
+
   $effect(() => {
     if (open) dialog.showModal()
     else dialog.close()
@@ -18,7 +24,7 @@
 
   // an invite link or a message about the session needs the user's attention
   $effect(() => {
-    if ((joinId && !session.role) || session.notice) open = true
+    if (!editor.readOnly && ((joinId && !session.role) || session.notice)) open = true
   })
 
   // once a guest is in, get out of the way
@@ -39,25 +45,56 @@
     else session.host(trimmed)
   }
 
-  function copyLink() {
-    navigator.clipboard.writeText(session.link)
+  function copyReadOnlyLink() {
+    const currentRepl = repls.readOnlyRepl ?? repls.getCurrentRepl()
+    if (!currentRepl) {
+      console.error('[webrepl:shareCode] no current repl to share')
+      return
+    }
+    const url = new URL(page.url.pathname, page.url.origin)
+    url.searchParams.set('code', utoa(JSON.stringify(currentRepl.code)))
+    url.searchParams.set('name', currentRepl.name)
+    copyLink(url.toString())
+  }
+
+  function copyLink(link: string) {
+    navigator.clipboard.writeText(link)
     alert('Link Copied')
   }
 </script>
 
 <button class="primary" onclick={() => (open = true)}>
-  {session.role ? `Live · ${session.participants.length}` : 'Collaborate'}
+  <LinkIcon />
+  {session.role ? `Live · ${session.participants.length}` : 'Share'}
 </button>
 
 <dialog bind:this={dialog} onclose={() => (open = false)} closedby="any">
   <div class="stack">
-    <h5>Collaborate</h5>
+    <h5>{joining ? 'Join session' : 'Share'}</h5>
 
     {#if session.notice}
       <p role="status" class="primary alert">{session.notice}</p>
     {/if}
 
-    {#if !session.role}
+    {#if !joining && !session.connecting}
+      <div class="split">
+        <div>
+          <h6>Read-only link</h6>
+          <p>Anyone with the link gets a snapshot of this REPL that they can save as their own.</p>
+        </div>
+        <button onclick={copyReadOnlyLink} disabled={!repls.ready}>Copy link</button>
+      </div>
+    {/if}
+
+    {#if editor.readOnly}
+      <div class="cluster end">
+        <button onclick={() => (open = false)}>Close</button>
+      </div>
+    {:else if !session.role}
+      {#if !joining}
+        <hr />
+        <h6>Live session</h6>
+      {/if}
       <p>
         {#if joinId}
           You've been invited to edit a website together. Its code runs in your preview, so only
@@ -88,12 +125,14 @@
         <button onclick={() => session.leave()}>Cancel</button>
       </div>
     {:else}
+      <hr />
+      <h6>Live session</h6>
       {#if session.role === 'host'}
         <div>
           <label for="collabLink">Invite link</label>
           <div class="flex">
             <input id="collabLink" type="text" readonly value={session.link} />
-            <button class="primary" onclick={copyLink}>Copy</button>
+            <button class="primary" onclick={() => copyLink(session.link)}>Copy</button>
           </div>
         </div>
       {/if}
@@ -140,8 +179,13 @@
 </dialog>
 
 <style>
-  dialog {
-    color: var(--slate-9);
+  hr {
+    border: var(--border-1);
+    width: 100%;
+  }
+
+  .split button {
+    flex-shrink: 0;
   }
 
   .end {

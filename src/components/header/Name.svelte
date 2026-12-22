@@ -78,12 +78,7 @@
       placeholder="REPL name"
     />
   {:else}
-    <button
-      onclick={startEdit}
-      style="width: {inputWidth}px"
-      class="unstyled"
-      aria-label="Edit REPL name"
-    >
+    <button onclick={startEdit} class="unstyled" aria-label="Edit REPL name">
       {repls.ready ? (repls.getCurrentRepl()?.name ?? 'Untitled') : 'Loading...'}
     </button>
   {/if}
@@ -96,8 +91,8 @@
     display: flex;
     border-radius: var(--br-s);
 
-    &:has(input:focus-visible) {
-      outline: 1px solid var(--blue-5);
+    &:has(:focus-visible) {
+      outline: 3px solid var(--focus);
     }
 
     span {
@@ -111,7 +106,8 @@
       text-align: left;
       background-color: transparent;
       border: 0;
-      color: var(--slate-9);
+      color: inherit;
+      font-weight: 500;
       padding-inline: var(--pad-s);
       line-height: var(--lh-xl);
       cursor: text;
@@ -121,12 +117,11 @@
       overflow: hidden;
 
       &:hover {
-        color: var(--slate-6);
-        background-color: var(--slate-0);
+        background-color: var(--surface-2);
       }
     }
 
-    input:focus-visible {
+    :focus-visible {
       outline: none;
     }
 

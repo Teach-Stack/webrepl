@@ -1,6 +1,6 @@
 <script lang="ts">
-  import DocumentsOutline from '~icons/teenyicons/documents-outline'
-  import BinOutline from '~icons/teenyicons/bin-outline'
+  import CopyIcon from '~icons/ph/copy-bold'
+  import TrashIcon from '~icons/ph/trash-bold'
 
   import { repls } from '#lib/state/index.ts'
 
@@ -35,7 +35,7 @@
 </script>
 
 <button onclick={() => (open = true)} aria-label="Open REPL Management" title="Manage Your REPLs">
-  <DocumentsOutline />
+  <CopyIcon />
 </button>
 
 <dialog bind:this={dialog} onclose={() => (open = false)} closedby="any">
@@ -83,7 +83,7 @@
               title="Delete REPL"
               class="error sm"
             >
-              <BinOutline />
+              <TrashIcon />
             </button>
           {/if}
         </div>
@@ -98,7 +98,6 @@
   }
   h5 {
     margin-bottom: var(--vs-s);
-    color: var(--slate-9);
   }
 
   .stack {
@@ -106,7 +105,7 @@
   }
 
   hr {
-    border: 1px solid var(--slate-2);
+    border: var(--border-1);
   }
 
   .reel {
@@ -117,33 +116,30 @@
     .repl {
       display: flex;
       align-items: center;
-      border-radius: var(--br-s);
+      border-radius: var(--br-m);
       padding: var(--pad-m);
       gap: var(--pad-xs);
 
-      background-color: white;
-      border: 1px solid var(--slate-4);
+      background-color: var(--surface);
+      border: var(--border-3);
 
       .cluster {
         margin-bottom: var(--pad-xs);
       }
       .tag {
         line-height: var(--lh-xs);
-        opacity: 0.8;
       }
 
       &.current {
-        border-color: var(--blue-3);
-        background-color: var(--blue-0);
+        background-color: var(--surface-2);
       }
 
       time {
-        opacity: 0.7;
         --fl: -1;
       }
 
       button.unstyled {
-        color: var(--slate-9);
+        color: inherit;
         background: none;
         border: none;
         cursor: pointer;

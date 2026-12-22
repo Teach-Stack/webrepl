@@ -3,6 +3,7 @@
   import { javascript } from '@codemirror/lang-javascript'
   import { css } from '@codemirror/lang-css'
   import { html } from '@codemirror/lang-html'
+  import { classHighlighter } from '@lezer/highlight'
 
   import { yCollab, yUndoManagerKeymap } from 'y-codemirror.next'
 
@@ -48,6 +49,9 @@
     }
     return undefined
   })
+
+  // emits the .tok-* classes that @teach-stack/css colors
+  const syntaxHighlighting = { highlighter: classHighlighter }
 </script>
 
 <div class="editor">
@@ -62,6 +66,7 @@
         history={false}
         onready={(view) => (editor.view = view)}
         lang={language()}
+        {syntaxHighlighting}
         class="code"
         styles={{
           '&': {
@@ -81,6 +86,7 @@
       }}
       readonly={editor.readOnly}
       lang={language()}
+      {syntaxHighlighting}
       class="code"
       styles={{
         '&': {
@@ -101,10 +107,8 @@
   }
 
   .editor :global(.code) {
-    background-color: white;
-    border-radius: var(--br-m);
-    overflow: hidden;
-    border: 1px solid var(--slate-3);
+    min-width: 0;
+    min-height: 0;
   }
 
   @media (width >= 768px) {

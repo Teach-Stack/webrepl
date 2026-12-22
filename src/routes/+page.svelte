@@ -95,7 +95,7 @@
     height: 100vh;
     gap: var(--pad-s);
     padding: var(--pad-s);
-    background-color: var(--slate-1);
+    background-color: var(--bg);
     overflow: hidden;
     display: grid;
     grid-template-rows: repeat(2, 48px 1fr);
@@ -113,6 +113,23 @@
       'header'
       'banner'
       'editor'
+      'actions'
+      'output';
+  }
+
+  main.fullWidthTerminal {
+    grid-template-rows: 48px 48px 1fr;
+    grid-template-areas:
+      'header'
+      'actions'
+      'output';
+  }
+
+  main.fullWidthTerminal.readOnly {
+    grid-template-rows: 48px auto 48px 1fr;
+    grid-template-areas:
+      'header'
+      'banner'
       'actions'
       'output';
   }
@@ -139,12 +156,14 @@
     }
 
     main.fullWidthTerminal {
+      grid-template-rows: 48px 1fr;
       grid-template-areas:
         'header actions'
         'output output';
     }
 
     main.fullWidthTerminal.readOnly {
+      grid-template-rows: 48px auto 1fr;
       grid-template-areas:
         'header actions'
         'banner banner'
