@@ -1,5 +1,5 @@
 <script lang="ts">
-  import CopyIcon from '~icons/ph/copy-bold'
+  import FilesIcon from '~icons/ph/files-bold'
   import TrashIcon from '~icons/ph/trash-bold'
 
   import { repls } from '#lib/state/index.ts'
@@ -35,7 +35,7 @@
 </script>
 
 <button onclick={() => (open = true)} aria-label="Open REPL Management" title="Manage Your REPLs">
-  <CopyIcon />
+  <FilesIcon />
 </button>
 
 <dialog bind:this={dialog} onclose={() => (open = false)} closedby="any">
