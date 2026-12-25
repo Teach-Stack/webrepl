@@ -1,28 +1,23 @@
 <script lang="ts">
-  import CopyIcon from '~icons/ph/copy-bold'
+  import FilesIcon from '~icons/ph/files-bold'
   import TrashIcon from '~icons/ph/trash-bold'
 
+  import { closeOnOutsideClick } from '#lib/dialog.ts'
   import { repls } from '#lib/state/index.ts'
 
-  let open = $state(false)
-  let dialog: HTMLDialogElement
-
-  $effect(() => {
-    if (open) dialog.showModal()
-    else dialog.close()
-  })
+  let dialog: HTMLDialogElement | undefined
 
   let userRepls = $derived(repls.ready ? repls.store.find().fetch() : [])
 
   function switchToRepl(id: string) {
     repls.setCurrentId(id)
-    open = false
+    dialog?.close()
   }
 
   async function createNewRepl() {
     const id = await repls.create()
     repls.setCurrentId(id)
-    open = false
+    dialog?.close()
   }
 
   async function deleteRepl(id: string) {
@@ -34,11 +29,15 @@
   )
 </script>
 
-<button onclick={() => (open = true)} aria-label="Open REPL Management" title="Manage Your REPLs">
-  <CopyIcon />
+<button
+  onclick={() => dialog?.showModal()}
+  aria-label="Open REPL Management"
+  title="Manage Your REPLs"
+>
+  <FilesIcon />
 </button>
 
-<dialog bind:this={dialog} onclose={() => (open = false)} closedby="any">
+<dialog bind:this={dialog} {@attach closeOnOutsideClick}>
   <h5>Your REPLs</h5>
 
   <div class="stack">

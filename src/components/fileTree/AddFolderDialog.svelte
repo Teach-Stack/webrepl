@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { closeOnOutsideClick } from '#lib/dialog.ts'
   import { repls } from '#lib/state/index.ts'
   import type { Directory } from '#lib/db.ts'
 
@@ -74,7 +75,7 @@
   })
 </script>
 
-<dialog bind:this={dialog} onclose={() => (open = false)} closedby="any">
+<dialog bind:this={dialog} onclose={() => (open = false)} {@attach closeOnOutsideClick}>
   <div class="stack">
     <div>
       <h5>Create New Folder</h5>

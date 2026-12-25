@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
 
+  import { closeOnOutsideClick } from '#lib/dialog.ts'
   import { utoa } from '#lib/encoding.ts'
   import { editor, repls, session } from '#lib/state/index.ts'
 
@@ -68,7 +69,7 @@
   {session.role ? `Live · ${session.participants.length}` : 'Share'}
 </button>
 
-<dialog bind:this={dialog} onclose={() => (open = false)} closedby="any">
+<dialog bind:this={dialog} onclose={() => (open = false)} {@attach closeOnOutsideClick}>
   <div class="stack">
     <h5>{joining ? 'Join session' : 'Share'}</h5>
 
